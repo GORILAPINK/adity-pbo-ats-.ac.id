@@ -1,9 +1,6 @@
 import os
 from flask import Flask, request, jsonify
 
-
-
-
 app = Flask(__name__)
 
 # 1. Data Array Psikolog (Opsi C)
@@ -64,6 +61,10 @@ DAFTAR_YAYASAN_TES_HIV = [
 
 # Tautan Pendaftaran Listening Buddy
 LINK_PENDAFTARAN = "https://bit.ly/pendaftaranlisteningbuddy"
+
+@app.route('/', methods=['GET'])
+def index():
+    return jsonify({"status": "Online", "message": "API Ruang Curhat berjalan dengan baik."})
 
 @app.route('/tanya', methods=['POST'])
 def tanya():
@@ -163,7 +164,7 @@ def tanya():
             balasan += f"• *{h['lembaga']}*\n  Layanan: {h['layanan']}\n🔗 Chat via WA: {link}\n\n"
         return jsonify({"jawaban": balasan})
 
-    # 8. OPSI G: DAFTAR YAYASAN TES HIV GRATISs
+    # 8. OPSI G: DAFTAR YAYASAN TES HIV GRATIS
     if user_input == 'G':
         balasan = "🏥 *Daftar Yayasan & Layanan Tes HIV Gratis (VCT):*\n\n"
         for y in DAFTAR_YAYASAN_TES_HIV:
@@ -178,6 +179,7 @@ def tanya():
             )
         balasan += "💡 *Catatan:* Tes VCT/Mobile VCT dilakukan secara rahasia, ramah, dan gratis."
         return jsonify({"jawaban": balasan})
+
 if __name__ == '__main__':
     port = int(os.environ.get("PORT", 5000))
     app.run(host='0.0.0.0', port=port)
